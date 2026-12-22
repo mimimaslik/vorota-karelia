@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="config.js?v=3" defer></script>
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="config.js?v=5" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -53,7 +53,8 @@
         <div class="hero-visual" aria-label="Интерактивная демонстрация гаражных ворот и шлагбаума">
           <div class="visual-label visual-label-top"><span class="status-dot"></span> Нажмите на рисунок — механизм сработает</div>
 
-          <button class="machine-demo garage-demo" type="button" data-machine-toggle="garage" aria-pressed="false" aria-label="Открыть гаражные ворота">
+          <input class="demo-toggle" id="garage-demo-toggle" type="checkbox" aria-label="Открыть или закрыть гаражные ворота">
+          <label class="machine-demo garage-demo" for="garage-demo-toggle">
             <span class="machine-title">ГАРАЖНЫЕ ВОРОТА</span>
             <span class="garage-building" aria-hidden="true">
               <span class="garage-roof"></span>
@@ -66,10 +67,11 @@
               </span>
               <span class="garage-side-light"></span>
             </span>
-            <span class="machine-hint"><span class="hint-action" aria-hidden="true">↗</span><span data-toggle-label>Нажмите — открыть</span></span>
-          </button>
+            <span class="machine-hint"><span class="hint-action" aria-hidden="true">↗</span><span class="hint-open">Нажмите — открыть</span><span class="hint-close">Открыто · нажмите, чтобы закрыть</span></span>
+          </label>
 
-          <button class="machine-demo barrier-demo" type="button" data-machine-toggle="barrier" aria-pressed="false" aria-label="Поднять стрелу шлагбаума">
+          <input class="demo-toggle" id="barrier-demo-toggle" type="checkbox" aria-label="Поднять или опустить стрелу шлагбаума">
+          <label class="machine-demo barrier-demo" for="barrier-demo-toggle">
             <span class="machine-title">ШЛАГБАУМ</span>
             <span class="barrier-scene" aria-hidden="true">
               <span class="barrier-road"></span>
@@ -78,8 +80,8 @@
               <span class="barrier-arm"></span>
               <span class="barrier-pivot"></span>
             </span>
-            <span class="machine-hint"><span class="hint-action" aria-hidden="true">↗</span><span data-toggle-label>Нажмите — открыть</span></span>
-          </button>
+            <span class="machine-hint"><span class="hint-action" aria-hidden="true">↗</span><span class="hint-open">Нажмите — открыть</span><span class="hint-close">Открыт · нажмите, чтобы закрыть</span></span>
+          </label>
           <span class="visual-demo-note">Демонстрация работы механизмов</span>
         </div>
       </div>
@@ -162,13 +164,21 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="eyebrow eyebrow-dark">Практика, а не картинки из каталога</p><h2>Примеры работ</h2></div>
-          <p>Реальные объекты в Петрозаводске и районе: установки, ремонт и результат работы.</p>
+          <p>Здесь будут фотографии реальных объектов: установки, ремонта и результата. Их можно будет добавлять самостоятельно.</p>
         </div>
         <div class="works-grid">
-          <figure class="work-card"><img src="images/work-01.jpg" alt="Секционные гаражные ворота после установки" loading="lazy"><figcaption><span>Работа 01</span><strong>Секционные ворота</strong></figcaption><div class="photo-placeholder"><span>＋</span><strong>Добавить фото</strong><small>images/work-01.jpg</small></div></figure>
-          <figure class="work-card"><img src="images/work-02.jpg" alt="Монтаж роллет на веранде частного дома" loading="lazy"><figcaption><span>Работа 02</span><strong>Роллеты на веранде</strong></figcaption><div class="photo-placeholder"><span>＋</span><strong>Добавить фото</strong><small>images/work-02.jpg</small></div></figure>
-          <figure class="work-card"><img src="images/work-03.jpg" alt="Шлагбаум на въезде" loading="lazy"><figcaption><span>Работа 03</span><strong>Шлагбаум на въезде</strong></figcaption><div class="photo-placeholder"><span>＋</span><strong>Добавить фото</strong><small>images/work-03.jpg</small></div></figure>
-          <figure class="work-card"><img src="images/work-04.jpg" alt="Монтаж ворот на складе" loading="lazy"><figcaption><span>Работа 04</span><strong>Монтаж ворот на складе</strong></figcaption><div class="photo-placeholder"><span>＋</span><strong>Добавить фото</strong><small>images/work-04.jpg</small></div></figure>
+          <figure class="work-card has-image">
+            <img src="images/work-01-sectional-gates.webp" alt="Два секционных промышленных ворот в одном здании" loading="lazy" decoding="async">
+            <figcaption><span>Секционные ворота</span><strong>Два автоматизированных проёма</strong></figcaption>
+          </figure>
+          <figure class="work-card has-image">
+            <img src="images/work-02-swing-gates.webp" alt="Крупные распашные ворота на промышленном объекте" loading="lazy" decoding="async">
+            <figcaption><span>Распашные ворота</span><strong>Монтаж на промышленном объекте</strong></figcaption>
+          </figure>
+          <figure class="work-card has-image">
+            <img src="images/work-03-barrier.webp" alt="Шлагбаум на въезде на территорию" loading="lazy" decoding="async">
+            <figcaption><span>Шлагбаум</span><strong>Оборудование въезда на территорию</strong></figcaption>
+          </figure>
         </div>
       </div>
     </section>
