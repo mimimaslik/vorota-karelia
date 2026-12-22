@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монтаж шлагбаумов, ворот и роллет — Петрозаводск</title>
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --bg-color: #1a1a1a; /* Dark Charcoal */
+            --primary-color: #00AEEF; /* Bright Cyan/Blue Accent */
+            --text-color: #f0f0f0;
+            --secondary-text: #aaaaaa;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .container {
+            width: 95%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        /* --- Header & Contact Focus --- */
+        header {
+            background-color: #0d0d0d;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: var(--text-color);
+        }
+        header p {
+            font-size: 1.2em;
+            color: var(--secondary-text);
+            margin-top: 10px;
+        }
+        .contact-info {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #252525;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+        }
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 50px 0;
+        }
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* --- Services & Pricing --- */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .service-card {
+            background-color: #252525;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-top: 3px solid var(--primary-color);
+        }
+        .service-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        /* --- Gallery --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .ph {
+            background: linear-gradient(160deg,#1f2937,#111827);
+            border: 1px dashed #3b4a5a;
+            border-radius: 8px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-text);
+            font-size: .95em;
+            text-align: center;
+            padding: 10px;
+        }
+        .ph .ico { font-size: 2em; margin-bottom: 8px; }
+
+        .linkbtn {
+            background: none; border: none; color: var(--primary-color);
+            font: inherit; cursor: pointer; padding: 0; text-decoration: underline;
+        }
+
+        /* --- Terms & Guarantees --- */
+        #terms {
+            background-color: #252525;
+            padding: 40px;
+            border-radius: 8px;
+        }
+        #terms ul {
+            list-style: none;
+            padding: 0;
+        }
+        #terms ul li {
+            padding: 10px 0;
+            border-bottom: 1px dotted #333;
+        }
+        #terms ul li:before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* --- Reviews --- */
+        #reviews .review-item {
+            background-color: #252525;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        #reviews .review-item p {
+            margin: 0;
+        }
+
+        /* --- Contact --- */
+        #contact .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #1a1a1a;
+            padding: 12px 25px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #contact .btn:hover {
+            background-color: #0088cc;
+        }
+
+        /* --- Form --- */
+        #contact-form {
+            background-color: #252525;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        #contact-form input, #contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            background-color: #111;
+            color: var(--text-color);
+            font-size:1em;
+        }
+        #contact-form textarea {
+            min-height:100px;
+            resize:vertical
+        }
+        #contact-form button {
+            background-color: var(--primary-color);
+            color: #1a1a1a;
+            border: none;
+            padding:15px;
+            width:100%;
+            cursor:pointer;
+            font-size:1.1em;
+            font-weight:bold;
+            border-radius:6px;
+            transition:background-color 0.3s;
+        }
+        #contact-form button:hover {
+            background-color: #0088cc;
+        }
+
+        /* --- Footer/Bottom Contact --- */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+        }
+        .footer-links a {
+            color: var(--primary-color);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        @media(max-width:640px){header h1{font-size:1.5em}.btn{display:block;max-width:320px;margin:8px auto}}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Монтаж шлагбаумов, откатных ворот и роллет в Петрозаводске</h1>
+        <p>Опыт 17+ лет &bull; Работа по договору, с гарантией</p>
+        <div class="contact-info">
+            <p>📞 <button class="linkbtn" onclick="showPhone(this)">Показать телефон</button></p>
+            <p>💬 <a href="#" onclick="openWA();return false" style="color: var(--primary-color);">WhatsApp — написать</a></p>
+            <p>✈️ <a href="#" onclick="openTG();return false" style="color: var(--primary-color);">Telegram — написать</a></p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Section 1: Services -->
+        <section id="services">
+            <h2>Услуги</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Монтаж Шлагбаумов</h3>
+                    <p>Установка и подключение автоматики, настройка, столб под шлагбаум.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Откатные Ворота</h3>
+                    <p>Фундамент, направляющие, привод, наладка. Монтаж под ключ.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Роллеты</h3>
+                    <p>Монтаж роллетных систем на окна, двери, гаражи. Настройка привода.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Gallery -->
+        <section id="gallery">
+            <h2>Мои работы</h2>
+            <div class="gallery">
+                <div class="ph"><div class="ico">&#128697;</div>Шлагбаум под ключ<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
+                <div class="ph"><div class="ico">&#128682;</div>Откатные ворота<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
+                <div class="ph"><div class="ico">&#127968;</div>Роллеты на окна<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
+                <div class="ph"><div class="ico">&#128295;</div>Процесс монтажа<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
+                <div class="ph"><div class="ico">&#9989;</div>Готовый объект<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Terms and Guarantees -->
+        <section id="terms">
+            <h2>Условия работы</h2>
+            <ul>
+                <li>Работа по договору: объём, сроки и стоимость фиксируются письменно.</li>
+                <li>Гарантия на монтажные работы и установленное оборудование.</li>
+                <li>Смета заранее: вы платите только за то, что согласовали.</li>
+            </ul>
+        </section>
+
+        <!-- Section 4: Reviews -->
+        <section id="reviews">
+            <h2>Отзывы</h2>
+            <p style="text-align:center;color:var(--primary-color);font-weight:bold;margin-bottom:20px;">5,0 из 5 &mdash; 27 отзывов на Авито</p>
+            <div class="review-item">
+                <p>&laquo;Благодарю Александра за ремонт ворот. Провел диагностику, нашел проблему, оперативно все сделал. Все супер!&raquo;</p>
+            </div>
+            <div class="review-item">
+                <p>&laquo;Сломалась ролета въезда во двор. Александр оперативно решил вопрос, дал рекомендации по дальнейшему обслуживанию. Спасибо за качественную и быструю работу!&raquo;</p>
+            </div>
+            <div class="review-item">
+                <p>&laquo;Работу выполнил профессионально&raquo;</p>
+            </div>
+            <p style="text-align:center;margin-top:20px;">
+                <a class="btn" href="https://www.avito.ru/petrozavodsk/predlozheniya_uslug/ustanovka_remont_shlagbaumov_vorot_rollet_1701186250" target="_blank" rel="noopener">Все 27 отзывов и объявление на Авито</a>
+            </p>
+        </section>
+
+        <!-- Section 5: Contact -->
+        <section id="contact">
+            <h2>Связаться</h2>
+            <a class="btn" href="#" onclick="callPhone();return false">Позвонить</a>
+            <a class="btn" href="#" onclick="openWA();return false">WhatsApp</a>
+            <a class="btn" href="#" onclick="openTG();return false">Telegram</a>
+        </section>
+
+        <!-- Section 6: Contact Form -->
+        <section id="form">
+            <h2>Оставить Заявку</h2>
+            <form id="lead-form">
+                <label>Ваше Имя<input type="text" name="name" required></label>
+                <label>Телефон<input type="tel" name="phone" required></label>
+                <label>Что нужно сделать<textarea name="need" placeholder="Например: шлагбаум в СНТ, откатные ворота 4 м"></textarea></label>
+                <button type="submit">Отправить заявку</button>
+            </form>
+            <p style="text-align:center;margin-top:12px;">Заявка откроется в WhatsApp с готовым текстом &mdash; останется нажать «Отправить».</p>
+        </section>
+
+    </div >
+
+    <footer>
+        <div class="container">
+            Монтаж шлагбаумов, ворот и роллет &bull; Петрозаводск
+        </div>
+    </footer>
+
+    <script>
+        // Номер не хранится в HTML открытым текстом: собирается из частей при клике.
+        var _d = [9,9,2,2,2,1,2,0,6,9].reverse().join('');
+        function getPhone(){ return '7' + _d; }
+        function fmtPhone(){
+            var p = getPhone();
+            return '+7 (' + p.slice(1,4) + ') ' + p.slice(4,7) + '-' + p.slice(7,9) + '-' + p.slice(9,11);
+        }
+        function callPhone(){ window.location.href = 'tel:+' + getPhone(); }
+        function openWA(text){
+            var msg = text || 'Здравствуйте, Александр! Пишу с сайта.';
+            window.open('https://wa.me/' + getPhone() + '?text=' + encodeURIComponent(msg), '_blank');
+        }
+        function openTG(){ window.open('https://t.me/+' + getPhone(), '_blank'); }
+        function showPhone(btn){
+            btn.outerHTML = '<a href="tel:+' + getPhone() + '" style="color:var(--primary-color);text-decoration:underline">' + fmtPhone() + '</a>';
+        }
+        document.getElementById('lead-form').addEventListener('submit',function(e){
+            e.preventDefault();
+            var n=this.name.value.trim(),p=this.phone.value.trim(),d=this.need.value.trim();
+            var msg='Здравствуйте, Александр! Заявка с сайта.\nИмя: '+n+'\nТелефон: '+p+'\nЗадача: '+d;
+            openWA(msg);
+        });
+    </script>
+
+</body>
+</html>
