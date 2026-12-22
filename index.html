@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#252a2e">
-  <meta name="description" content="Ремонт и установка ворот, роллет и шлагбаумов в Петрозаводске. Опыт более 17 лет, договор и гарантия. Предварительная оценка по фото.">
-  <title>Ворота и роллеты в Петрозаводске — ремонт и установка</title>
+  <meta name="description" content="Ворота без хлопот — ремонт и установка ворот, роллет, шлагбаумов и автоматики в Петрозаводске. Опыт более 17 лет, договор, гарантия, стоимость заранее.">
+  <title>Ворота без хлопот — ремонт ворот и роллет в Петрозаводске</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="config.js" defer></script>
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="config.js?v=3" defer></script>
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="На главную">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>ВОРОТА И РОЛЛЕТЫ</strong><small>Петрозаводск и район</small></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 36" role="img"><path d="M4 15 20 4l16 11v17H4Z"/><path d="M10 17h20v15H10z"/><path d="M10 21h20M10 25h20M10 29h20"/><path d="M32 8v7"/></svg></span>
+        <span class="brand-copy"><strong>ВОРОТА БЕЗ ХЛОПОТ</strong><small>Петрозаводск и район</small></span>
       </a>
       <nav class="main-nav" aria-label="Основная навигация">
         <a href="#services">Услуги</a>
@@ -50,16 +50,37 @@
             <span>Гарантия на работы и запчасти</span>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Иллюстрация ворот и автоматики">
-          <div class="visual-label visual-label-top"><span class="status-dot"></span> Монтаж · Ремонт · Настройка</div>
-          <div class="gate-illustration">
-            <div class="gate-wall"></div>
-            <div class="gate-frame"><div class="gate-panels"></div><div class="gate-rail"></div></div>
-            <div class="gate-post"></div>
-            <div class="gate-ground"></div>
-          </div>
-          <div class="visual-label visual-label-bottom"><strong>Подберём решение</strong><small>под оборудование и задачу</small></div>
-          <span class="visual-spark spark-one"></span><span class="visual-spark spark-two"></span>
+        <div class="hero-visual" aria-label="Интерактивная демонстрация гаражных ворот и шлагбаума">
+          <div class="visual-label visual-label-top"><span class="status-dot"></span> Нажмите на рисунок — механизм сработает</div>
+
+          <button class="machine-demo garage-demo" type="button" data-machine-toggle="garage" aria-pressed="false" aria-label="Открыть гаражные ворота">
+            <span class="machine-title">ГАРАЖНЫЕ ВОРОТА</span>
+            <span class="garage-building" aria-hidden="true">
+              <span class="garage-roof"></span>
+              <span class="garage-wall"></span>
+              <span class="garage-opening">
+                <span class="garage-interior"><span class="garage-car"><i></i><b></b></span></span>
+                <span class="garage-door">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </span>
+              <span class="garage-side-light"></span>
+            </span>
+            <span class="machine-hint"><span class="hint-action" aria-hidden="true">↗</span><span data-toggle-label>Нажмите — открыть</span></span>
+          </button>
+
+          <button class="machine-demo barrier-demo" type="button" data-machine-toggle="barrier" aria-pressed="false" aria-label="Поднять стрелу шлагбаума">
+            <span class="machine-title">ШЛАГБАУМ</span>
+            <span class="barrier-scene" aria-hidden="true">
+              <span class="barrier-road"></span>
+              <span class="barrier-cabinet"></span>
+              <span class="barrier-head"></span>
+              <span class="barrier-arm"></span>
+              <span class="barrier-pivot"></span>
+            </span>
+            <span class="machine-hint"><span class="hint-action" aria-hidden="true">↗</span><span data-toggle-label>Нажмите — открыть</span></span>
+          </button>
+          <span class="visual-demo-note">Демонстрация работы механизмов</span>
         </div>
       </div>
     </section>
@@ -186,6 +207,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>ВОРОТА И РОЛЛЕТЫ</strong><small>Петрозаводск</small></span></a><span>Ремонт · Установка · Автоматика</span><a href="#top">Наверх ↑</a></div><div class="container footer-bottom"><span>© <span id="year"></span> Ворота и роллеты — Петрозаводск</span><span>Информация на сайте не является публичной офертой.</span></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 36" role="img"><path d="M4 15 20 4l16 11v17H4Z"/><path d="M10 17h20v15H10z"/><path d="M10 21h20M10 25h20M10 29h20"/><path d="M32 8v7"/></svg></span><span class="brand-copy"><strong>ВОРОТА БЕЗ ХЛОПОТ</strong><small>Петрозаводск</small></span></a><span>Ремонт · Установка · Автоматика</span><a href="#top">Наверх ↑</a></div><div class="container footer-bottom"><span>© <span id="year"></span> Ворота без хлопот — Петрозаводск</span><span>Информация на сайте не является публичной офертой.</span></div></footer>
 </body>
 </html>
