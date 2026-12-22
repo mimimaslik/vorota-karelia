@@ -1,361 +1,191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Монтаж шлагбаумов, ворот, роллет и автоматики — Петрозаводск</title>
-    <style>
-        /* --- Global Styles --- */
-        :root {
-            --bg-color: #1a1a1a; /* Dark Charcoal */
-            --primary-color: #00AEEF; /* Bright Cyan/Blue Accent */
-            --text-color: #f0f0f0;
-            --secondary-text: #aaaaaa;
-            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            font-family: var(--font-main);
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-        .container {
-            width: 95%;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 20px 0;
-        }
-        /* --- Header & Contact Focus --- */
-        header {
-            background-color: #0d0d0d;
-            padding: 40px 0;
-            text-align: center;
-            border-bottom: 3px solid var(--primary-color);
-        }
-        header h1 {
-            margin: 0;
-            font-size: 2.5em;
-            color: var(--text-color);
-        }
-        header p {
-            font-size: 1.2em;
-            color: var(--secondary-text);
-            margin-top: 10px;
-        }
-        .contact-info {
-            margin-top: 30px;
-            padding: 15px;
-            background-color: #252525;
-            border-radius: 8px;
-            border-left: 5px solid var(--primary-color);
-        }
-        .contact-info p {
-            margin: 5px 0;
-        }
-
-        /* --- Sections --- */
-        section {
-            padding: 50px 0;
-        }
-        h2 {
-            color: var(--primary-color);
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 1.8em;
-            position: relative;
-        }
-        h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background: var(--primary-color);
-            margin: 10px auto 0;
-        }
-
-        /* --- Services & Pricing --- */
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-        .service-card {
-            background-color: #252525;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-            border-top: 3px solid var(--primary-color);
-        }
-        .service-card h3 {
-            margin-top: 0;
-            color: var(--primary-color);
-        }
-
-        /* --- Gallery --- */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-        }
-        .ph {
-            background: linear-gradient(160deg,#1f2937,#111827);
-            border: 1px dashed #3b4a5a;
-            border-radius: 8px;
-            min-height: 140px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--secondary-text);
-            font-size: .95em;
-            text-align: center;
-            padding: 10px;
-        }
-        .ph .ico { font-size: 2em; margin-bottom: 8px; }
-
-        .linkbtn {
-            background: none; border: none; color: var(--primary-color);
-            font: inherit; cursor: pointer; padding: 0; text-decoration: underline;
-        }
-
-        /* --- Terms & Guarantees --- */
-        #terms {
-            background-color: #252525;
-            padding: 40px;
-            border-radius: 8px;
-        }
-        #terms ul {
-            list-style: none;
-            padding: 0;
-        }
-        #terms ul li {
-            padding: 10px 0;
-            border-bottom: 1px dotted #333;
-        }
-        #terms ul li:before {
-            content: '✓';
-            color: var(--primary-color);
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        /* --- Reviews --- */
-        #reviews .review-item {
-            background-color: #252525;
-            padding: 15px;
-            border-left: 4px solid var(--primary-color);
-            margin-bottom: 15px;
-            border-radius: 4px;
-        }
-        #reviews .review-item p {
-            margin: 0;
-        }
-
-        /* --- Contact --- */
-        #contact .btn {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: #1a1a1a;
-            padding: 12px 25px;
-            margin: 10px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s;
-        }
-        #contact .btn:hover {
-            background-color: #0088cc;
-        }
-
-        /* --- Form --- */
-        #contact-form {
-            background-color: #252525;
-            padding: 30px;
-            border-radius: 8px;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        #contact-form input, #contact-form textarea {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #444;
-            border-radius: 6px;
-            background-color: #111;
-            color: var(--text-color);
-            font-size:1em;
-        }
-        #contact-form textarea {
-            min-height:100px;
-            resize:vertical
-        }
-        #contact-form button {
-            background-color: var(--primary-color);
-            color: #1a1a1a;
-            border: none;
-            padding:15px;
-            width:100%;
-            cursor:pointer;
-            font-size:1.1em;
-            font-weight:bold;
-            border-radius:6px;
-            transition:background-color 0.3s;
-        }
-        #contact-form button:hover {
-            background-color: #0088cc;
-        }
-
-        /* --- Footer/Bottom Contact --- */
-        footer {
-            text-align: center;
-            padding: 20px 0;
-            border-top: 1px solid #333;
-        }
-        .footer-links a {
-            color: var(--primary-color);
-            margin: 0 15px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        @media(max-width:640px){header h1{font-size:1.5em}.btn{display:block;max-width:320px;margin:8px auto}}
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252a2e">
+  <meta name="description" content="Ремонт и установка ворот, роллет и шлагбаумов в Петрозаводске. Опыт более 17 лет, договор и гарантия. Предварительная оценка по фото.">
+  <title>Ворота и роллеты в Петрозаводске — ремонт и установка</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>ВОРОТА И РОЛЛЕТЫ</strong><small>Петрозаводск и район</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#about">О мастере</a>
+        <a href="#works">Работы</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+      <a class="header-phone contact-phone" data-contact="phone" href="#contacts" hidden>Позвонить</a>
+      <a class="menu-button" href="#contacts" aria-label="Перейти к контактам">Связаться</a>
+    </div>
+  </header>
 
-    <header>
-        <h1>Монтаж шлагбаумов, ворот, роллет и автоматики в Петрозаводске</h1>
-        <p>Опыт 17+ лет &bull; Работа по договору, с гарантией</p>
-        <div class="contact-info">
-            <p>📞 <button class="linkbtn" onclick="showPhone(this)">Показать телефон</button></p>
-            <p>💬 <a href="#" onclick="openWA();return false" style="color: var(--primary-color);">WhatsApp — написать</a></p>
-            <p>✈️ <a href="#" onclick="openTG();return false" style="color: var(--primary-color);">Telegram — написать</a></p>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Петрозаводск и ближайшие районы</p>
+          <h1>Ворота и роллеты:<br><em>ремонт и установка</em></h1>
+          <p class="hero-lead">Помогаю, когда ворота заедают, автоматика не работает или нужно установить всё с нуля. Сначала разбираемся в задаче и стоимости — потом начинаем работу.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contacts">Узнать стоимость <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#services">Посмотреть услуги</a>
+          </div>
+          <div class="hero-notes">
+            <span><b>17+</b> лет опыта</span>
+            <span>Работа по договору</span>
+            <span>Гарантия на работы и запчасти</span>
+          </div>
         </div>
-    </header>
-
-    <div class="container">
-
-        <!-- Section 1: Services -->
-        <section id="services">
-            <h2>Что делаю</h2>
-            <div class="service-grid">
-                <div class="service-card">
-                    <h3>Шлагбаумы</h3>
-                    <p>Монтаж под ключ: фундамент, установка столба и стрелы, подключение и настройка привода, пульты в комплекте. Ремонт и перенастройка уже установленных шлагбаумов.</p>
-                </div>
-                <div class="service-card">
-                    <h3>Откатные ворота</h3>
-                    <p>Фундамент, закладные, монтаж направляющих и полотна, установка привода, наладка и настройка. Ворота под ключ.</p>
-                </div>
-                <div class="service-card">
-                    <h3>Секционные ворота</h3>
-                    <p>Монтаж полотна, установка и регулировка пружин, балансировка, подключение привода. Гаражные и складские ворота.</p>
-                </div>
-                <div class="service-card">
-                    <h3>Роллеты</h3>
-                    <p>Установка на окна, двери, гаражи и въезды во двор: полотно, направляющие, привод или ручной механизм. Настройка автоматики.</p>
-                </div>
-                <div class="service-card">
-                    <h3>Автоматика и ремонт</h3>
-                    <p>Подбор, установка и настройка приводов и пультов. Замена тросов и пружин, диагностика и ремонт ворот и роллет любой конструкции.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 2: Gallery -->
-        <section id="gallery">
-            <h2>Мои работы</h2>
-            <div class="gallery">
-                <div class="ph"><div class="ico">&#128697;</div>Шлагбаум под ключ<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
-                <div class="ph"><div class="ico">&#128682;</div>Откатные ворота<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
-                <div class="ph"><div class="ico">&#127968;</div>Роллеты на окна<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
-                <div class="ph"><div class="ico">&#128295;</div>Процесс монтажа<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
-                <div class="ph"><div class="ico">&#9989;</div>Готовый объект<div style="font-size:.8em;margin-top:4px">фото скоро</div></div>
-            </div>
-        </section>
-
-        <!-- Section 3: Terms and Guarantees -->
-        <section id="terms">
-            <h2>Условия работы</h2>
-            <ul>
-                <li>Работа по договору: объём, сроки и стоимость фиксируются письменно.</li>
-                <li>Гарантия на монтажные работы и установленное оборудование.</li>
-                <li>Смета заранее: вы платите только за то, что согласовали.</li>
-            </ul>
-        </section>
-
-        <!-- Section 4: Reviews -->
-        <section id="reviews">
-            <h2>Отзывы</h2>
-            <p style="text-align:center;color:var(--primary-color);font-weight:bold;margin-bottom:20px;">5,0 из 5 &mdash; 27 отзывов на Авито</p>
-            <div class="review-item">
-                <p>&laquo;Благодарю Александра за ремонт ворот. Провел диагностику, нашел проблему, оперативно все сделал. Все супер!&raquo;</p>
-            </div>
-            <div class="review-item">
-                <p>&laquo;Сломалась ролета въезда во двор. Александр оперативно решил вопрос, дал рекомендации по дальнейшему обслуживанию. Спасибо за качественную и быструю работу!&raquo;</p>
-            </div>
-            <div class="review-item">
-                <p>&laquo;Работу выполнил профессионально&raquo;</p>
-            </div>
-            <p style="text-align:center;margin-top:20px;">
-                <a class="btn" href="https://www.avito.ru/petrozavodsk/predlozheniya_uslug/ustanovka_remont_shlagbaumov_vorot_rollet_1701186250" target="_blank" rel="noopener">Все 27 отзывов и объявление на Авито</a>
-            </p>
-        </section>
-
-        <!-- Section 5: Contact -->
-        <section id="contact">
-            <h2>Связаться</h2>
-            <a class="btn" href="#" onclick="callPhone();return false">Позвонить</a>
-            <a class="btn" href="#" onclick="openWA();return false">WhatsApp</a>
-            <a class="btn" href="#" onclick="openTG();return false">Telegram</a>
-        </section>
-
-        <!-- Section 6: Contact Form -->
-        <section id="form">
-            <h2>Оставить Заявку</h2>
-            <form id="lead-form">
-                <label>Ваше Имя<input type="text" name="name" required></label>
-                <label>Телефон<input type="tel" name="phone" required></label>
-                <label>Что нужно сделать<textarea name="need" placeholder="Например: шлагбаум в СНТ, откатные ворота 4 м"></textarea></label>
-                <button type="submit">Отправить заявку</button>
-            </form>
-            <p style="text-align:center;margin-top:12px;">Заявка откроется в WhatsApp с готовым текстом &mdash; останется нажать «Отправить».</p>
-        </section>
-
-    </div >
-
-    <footer>
-        <div class="container">
-            Монтаж шлагбаумов, ворот, роллет и автоматики &bull; Петрозаводск
+        <div class="hero-visual" aria-label="Иллюстрация ворот и автоматики">
+          <div class="visual-label visual-label-top"><span class="status-dot"></span> Монтаж · Ремонт · Настройка</div>
+          <div class="gate-illustration">
+            <div class="gate-wall"></div>
+            <div class="gate-frame"><div class="gate-panels"></div><div class="gate-rail"></div></div>
+            <div class="gate-post"></div>
+            <div class="gate-ground"></div>
+          </div>
+          <div class="visual-label visual-label-bottom"><strong>Подберём решение</strong><small>под оборудование и задачу</small></div>
+          <span class="visual-spark spark-one"></span><span class="visual-spark spark-two"></span>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-        // Номер не хранится в HTML открытым текстом: собирается из частей при клике.
-        var _d = [9,9,2,2,2,1,2,0,6,9].reverse().join('');
-        function getPhone(){ return '7' + _d; }
-        function fmtPhone(){
-            var p = getPhone();
-            return '+7 (' + p.slice(1,4) + ') ' + p.slice(4,7) + '-' + p.slice(7,9) + '-' + p.slice(9,11);
-        }
-        function callPhone(){ window.location.href = 'tel:+' + getPhone(); }
-        function openWA(text){
-            var msg = text || 'Здравствуйте, Александр! Пишу с сайта.';
-            window.open('https://wa.me/' + getPhone() + '?text=' + encodeURIComponent(msg), '_blank');
-        }
-        function openTG(){ window.open('https://t.me/+' + getPhone(), '_blank'); }
-        function showPhone(btn){
-            btn.outerHTML = '<a href="tel:+' + getPhone() + '" style="color:var(--primary-color);text-decoration:underline">' + fmtPhone() + '</a>';
-        }
-        document.getElementById('lead-form').addEventListener('submit',function(e){
-            e.preventDefault();
-            var n=this.name.value.trim(),p=this.phone.value.trim(),d=this.need.value.trim();
-            var msg='Здравствуйте, Александр! Заявка с сайта.\nИмя: '+n+'\nТелефон: '+p+'\nЗадача: '+d;
-            openWA(msg);
-        });
-    </script>
+    <section class="quick-points" aria-label="Преимущества">
+      <div class="container quick-grid">
+        <div class="quick-item"><span class="quick-icon">17+</span><div><strong>Более 17 лет</strong><small>практического опыта</small></div></div>
+        <div class="quick-item"><span class="quick-icon">₽</span><div><strong>Цена заранее</strong><small>согласуем до начала работ</small></div></div>
+        <div class="quick-item"><span class="quick-icon">✓</span><div><strong>Договор и гарантия</strong><small>на выполненные работы</small></div></div>
+        <div class="quick-item"><span class="quick-icon">↗</span><div><strong>Разные бренды</strong><small>DoorHan, Hörmann, Alutech, BFT и другие</small></div></div>
+      </div>
+    </section>
 
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow-dark">Чем могу помочь</p><h2>Основные услуги</h2></div>
+          <p>Можно обратиться как за отдельным ремонтом, так и за установкой оборудования под ключ.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card service-card-featured">
+            <div class="service-top"><span class="service-number">01</span><span class="service-symbol">▤</span></div>
+            <h3>Секционные и гаражные ворота</h3>
+            <p>Монтаж, обслуживание и ремонт гаражных и складских ворот.</p>
+            <ul><li>Замена пружин, тросов и роликов</li><li>Ремонт и замена приводов</li><li>Регулировка и разблокировка заклинившего полотна</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-top"><span class="service-number">02</span><span class="service-symbol">⇥</span></div>
+            <h3>Откатные и распашные ворота</h3>
+            <p>Установка ворот и автоматики, ремонт существующих конструкций.</p>
+            <ul><li>Монтаж полотна и направляющих</li><li>Установка и настройка приводов</li><li>Ремонт автоматики и настройка пультов</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-top"><span class="service-number">03</span><span class="service-symbol">▥</span></div>
+            <h3>Роллеты и рольставни</h3>
+            <p>Работа с механическими и электрическими роллетами на окнах, дверях, в гаражах и проёмах.</p>
+            <ul><li>Замена приводов, ламелей, замков и валов</li><li>Диагностика и ремонт электроники</li><li>Открытие заклинивших роллет</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-top"><span class="service-number">04</span><span class="service-symbol">⌁</span></div>
+            <h3>Шлагбаумы</h3>
+            <p>Монтаж и восстановление работы шлагбаумов на въездах и парковках.</p>
+            <ul><li>Установка и настройка автоматики</li><li>Замена стрелы и комплектующих</li><li>Программирование пультов</li></ul>
+          </article>
+          <article class="service-card service-card-wide">
+            <div class="service-top"><span class="service-number">05</span><span class="service-symbol">⚙</span></div>
+            <div class="wide-service-copy"><h3>Автоматика, обслуживание и ремонт</h3><p>Диагностика приводов и систем управления, подбор комплектующих, настройка и плановое обслуживание. Для частных объектов и организаций.</p></div>
+            <ul><li>Промышленные и скоростные ворота</li><li>Пожарные шторы</li><li>Обслуживание складов, парковок, ТСЖ и производств по договору с актами</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="repair-band">
+      <div class="container repair-band-inner">
+        <div><p class="eyebrow">Неисправность?</p><h2>Не всегда нужна замена<br>всего оборудования.</h2></div>
+        <p>Если ворота не открываются, оборвался трос или роллета заклинила — сначала нужно понять причину. Пришлите фото или модель оборудования: предварительно подскажу, что можно проверить и какие есть варианты ремонта.</p>
+        <a class="button button-light" href="#contacts">Обсудить неисправность <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-card"><span class="about-big">17<span>+</span></span><strong>лет в работе с воротами и автоматикой</strong><small>Петрозаводск и ближайшие районы</small></div>
+          <div class="about-lines" aria-hidden="true"></div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow eyebrow-dark">О мастере</p>
+          <h2>Опыт в деле.<br><em>Без лишних обещаний.</em></h2>
+          <p>Более 17 лет занимаюсь установкой и ремонтом ворот, роллет и автоматики. Работаю с оборудованием DoorHan, Hörmann, Alutech, BFT и других производителей.</p>
+          <p>Не привязан к одному поставщику — могу подбирать запчасти и комплектующие у разных продавцов. Это помогает искать подходящее решение под конкретную модель и неисправность.</p>
+          <div class="about-checks"><span>✓ Объясняю варианты до начала работ</span><span>✓ Стоимость согласовываем заранее</span><span>✓ Работаю по договору, предоставляю гарантию</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section works-section" id="works">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow-dark">Практика, а не картинки из каталога</p><h2>Примеры работ</h2></div>
+          <p>Здесь будут фотографии реальных объектов: установки, ремонта и результата. Их можно будет добавлять самостоятельно.</p>
+        </div>
+        <div class="works-grid">
+          <figure class="work-card"><img src="images/work-01.jpg" alt="Пример установки или ремонта ворот" loading="lazy"><figcaption><span>Работа 01</span><strong>Установка / ремонт ворот</strong></figcaption><div class="photo-placeholder"><span>＋</span><strong>Добавить фото</strong><small>images/work-01.jpg</small></div></figure>
+          <figure class="work-card"><img src="images/work-02.jpg" alt="Пример ремонта автоматики" loading="lazy"><figcaption><span>Работа 02</span><strong>Ремонт автоматики</strong></figcaption><div class="photo-placeholder"><span>＋</span><strong>Добавить фото</strong><small>images/work-02.jpg</small></div></figure>
+          <figure class="work-card"><img src="images/work-03.jpg" alt="Пример установки роллет" loading="lazy"><figcaption><span>Работа 03</span><strong>Роллеты / рольставни</strong></figcaption><div class="photo-placeholder"><span>＋</span><strong>Добавить фото</strong><small>images/work-03.jpg</small></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="container reviews-inner">
+        <div><p class="eyebrow">Отзывы клиентов</p><h2>Репутация —<br>в реальных отзывах.</h2></div>
+        <div class="reviews-note"><span class="review-mark">“</span><p style="font-weight:700">Рейтинг 5,0 из 5 — 27 отзывов на Авито</p><p>«Благодарю Александра за ремонт ворот. Провел диагностику, нашел проблему, оперативно все сделал. Все супер!»</p><p>«Сломалась ролета въезда во двор. Александр оперативно решил вопрос, дал рекомендации по дальнейшему обслуживанию. Спасибо за качественную и быструю работу!»</p><p>«Работу выполнил профессионально»</p><a class="button button-light" href="https://www.avito.ru/petrozavodsk/predlozheniya_uslug/ustanovka_remont_shlagbaumov_vorot_rollet_1701186250" target="_blank" rel="noopener noreferrer" style="margin-top:16px">Читать все отзывы на Авито ↗</a><small>Все отзывы реальные — с профиля на Авито</small></div>
+      </div>
+    </section>
+
+    <section class="section how-section">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow eyebrow-dark">Просто и понятно</p><h2>Как всё происходит</h2></div><p>Чтобы до приезда мастера было понятно, с чего начать и как формируется стоимость.</p></div>
+        <div class="steps-grid">
+          <div class="step"><span>01</span><h3>Связываетесь</h3><p>Звоните или отправляете фото и модель оборудования.</p></div>
+          <div class="step"><span>02</span><h3>Обсуждаем задачу</h3><p>Предварительно определяем возможную причину и варианты решения.</p></div>
+          <div class="step"><span>03</span><h3>Согласуем цену</h3><p>Обсуждаем стоимость и объём работ до их начала.</p></div>
+          <div class="step"><span>04</span><h3>Выполняю работу</h3><p>Ремонт или монтаж, проверка работы оборудования и гарантия.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacts">
+      <div class="container contact-grid">
+        <div><p class="eyebrow">Связаться</p><h2>Расскажите,<br>что случилось.</h2><p class="contact-lead">Пришлите фото ворот, роллеты или привода. Подскажу, с чего начать и сколько примерно может стоить работа.</p><div class="contact-area"><span class="contact-pin">⌖</span><span>Петрозаводск и ближайшие районы</span></div></div>
+        <div class="contact-panel">
+          <h3>Обсудим вашу задачу</h3>
+          <p>Консультация бесплатная. Стоимость согласуем заранее.</p>
+          <a class="button button-primary contact-phone" data-contact="phone" href="#" hidden>Позвонить <span>↗</span></a>
+          <a class="button button-whatsapp" data-contact="whatsapp" href="#" hidden>Написать в WhatsApp <span>↗</span></a>
+          <a class="button button-telegram" data-contact="telegram" href="#" hidden>Написать в Telegram <span>↗</span></a>
+          <div class="contact-setup" id="contact-setup">Перед публикацией добавим ваш телефон и ссылки на мессенджеры — тогда кнопки связи появятся здесь.</div>
+          <small>Работа по договору · Гарантия на работы и запчасти</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>ВОРОТА И РОЛЛЕТЫ</strong><small>Петрозаводск</small></span></a><span>Ремонт · Установка · Автоматика</span><a href="#top">Наверх ↑</a></div><div class="container footer-bottom"><span>© <span id="year"></span> Ворота и роллеты — Петрозаводск</span><span>Информация на сайте не является публичной офертой.</span></div></footer>
 </body>
 </html>
