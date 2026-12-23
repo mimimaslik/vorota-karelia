@@ -8,5 +8,5 @@ window.SITE_CONTACTS = {
   phone: "+79602122299",
   whatsapp: "79602122299",
   telegram: "",
-  max: ""
+  max: "https://max.ru/channel_vorotaptz"
 };
