@@ -88,3 +88,4 @@
 .work-card figcaption strong{font-size:12px;line-height:1.4}
 @media(max-width:680px){.work-card{height:245px}}
 @media(prefers-reduced-motion:reduce){.garage-door,.barrier-arm,.work-card img{transition:none!important}}
+.button-max{background:#eceafa;color:#4a3f9e}
